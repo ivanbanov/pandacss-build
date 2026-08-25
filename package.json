@@ -1,8 +1,7 @@
 {
-  "name": "pandacss-v1",
+  "name": "pandacss-v2",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
   "scripts": {
     "prepare": "panda codegen",
     "build": "panda codegen && vite build",
@@ -13,19 +12,17 @@
   "license": "ISC",
   "type": "module",
   "devDependencies": {
-    "@pandacss/dev": "1.12.0",
+    "@pandacss/dev": "2.0.0-beta.14",
+    "@pandacss/preset-base": "2.0.0-beta.14",
+    "@pandacss/preset-panda": "2.0.0-beta.14",
+    "@pandacss/vite": "2.0.0-beta.14",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "@vitejs/plugin-react": "^6.1.0",
-    "postcss": "^8.5.26",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
     "typescript": "^7.0.2",
     "vite": "^8.2.2"
   },
-  "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
-  },
-  "allowScripts": {
-    "esbuild@0.25.12": true
-  }
+  "private": true
 }

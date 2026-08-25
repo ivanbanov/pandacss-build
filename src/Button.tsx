@@ -1,5 +1,5 @@
-import type { ReactNode } from 'react'
-import { cva } from '../styled-system/css'
+import type { ButtonHTMLAttributes } from 'react'
+import { cva, type RecipeVariantProps } from '../styled-system/css'
 
 const button = cva({
   base: {
@@ -9,22 +9,25 @@ const button = cva({
     borderRadius: 'md',
     fontWeight: 'semibold',
     cursor: 'pointer',
-    letterSpacing: '0.02em',
+    borderWidth: '1px',
+    borderStyle: 'solid',
   },
   variants: {
     visual: {
-      solid: { bg: 'blue.600', color: 'white', borderWidth: '0' },
+      solid: {
+        backgroundColor: '#5b21b6',
+        color: 'white',
+        borderColor: '#5b21b6',
+      },
       outline: {
-        bg: 'transparent',
-        color: 'blue.600',
-        borderWidth: '1px',
-        borderStyle: 'solid',
-        borderColor: 'blue.600',
+        backgroundColor: 'transparent',
+        color: '#5b21b6',
+        borderColor: '#5b21b6',
       },
     },
     size: {
-      sm: { paddingInline: '3', height: '8', fontSize: 'sm' },
-      lg: { paddingInline: '6', height: '12', fontSize: 'lg' },
+      sm: { paddingX: '3', paddingY: '1', fontSize: 'sm' },
+      lg: { paddingX: '6', paddingY: '3', fontSize: 'lg' },
     },
   },
   defaultVariants: {
@@ -33,12 +36,10 @@ const button = cva({
   },
 })
 
-type ButtonProps = {
-  children: ReactNode
-  visual?: 'solid' | 'outline'
-  size?: 'sm' | 'lg'
-}
+type ButtonVariants = RecipeVariantProps<typeof button>
 
-export function Button({ children, visual, size }: ButtonProps) {
-  return <button className={button({ visual, size })}>{children}</button>
+export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonVariants
+
+export function Button({ visual, size, ...props }: ButtonProps) {
+  return <button className={button({ visual, size })} {...props} />
 }
